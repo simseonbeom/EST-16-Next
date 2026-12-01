@@ -1,5 +1,5 @@
 import { fetchPhotos } from "@/utils/photos";
-import { InferGetServerSidePropsType, InferGetStaticPropsType } from "next";
+import { InferGetStaticPropsType } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import Image from "next/image";
@@ -12,7 +12,7 @@ export const getStaticProps = async () => {
   const data = await fetchPhotos();
   
   // console.log('getStaticProps 실행');
-  console.log('getServerSideProps 실행');
+  // console.log('getServerSideProps 실행');
   
   return {
     props: { data }
