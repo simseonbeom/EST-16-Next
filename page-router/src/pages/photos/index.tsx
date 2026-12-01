@@ -37,6 +37,7 @@ export const getStaticProps = async () => {
 
 function Page({data}:InferGetStaticPropsType<typeof getStaticProps>) {
 // function Page({data}:InferGetServerSidePropsType<typeof getServerSideProps>) {
+
   
   return (
     <>

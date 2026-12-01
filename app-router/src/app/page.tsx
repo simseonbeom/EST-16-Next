@@ -8,6 +8,8 @@ export const metadata:Metadata = {
 
 
 function Page() {
+
+  
   return (
     <div className="pb-10">
       <h1 className="text-center p-10">

@@ -1,14 +1,18 @@
+'use client'
+
 import { navItems } from "@/utils/navigation"
 import tw from "@/utils/tw";
 import Link from "next/link"
-import { useRouter } from "next/router"
+import { usePathname } from "next/navigation";
 
 const isActive = (pathname:string, href:string) => 
   href === '/' ? pathname === '/' : pathname.startsWith(href);
 
 function Header() {
 
-  const { pathname } = useRouter();
+  
+  // const { pathname } = useRouter();
+  const pathname = usePathname();
 
   return (
     <header className="bg-white text-slate-600 flex justify-between px-4 py-2 items-center">
