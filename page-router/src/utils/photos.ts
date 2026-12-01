@@ -19,6 +19,11 @@ export async function fetchPhotoById (id:string):Promise<Photo | null>{
 }
 
 
+export async function getRandomPhotos(count = 10):Promise<string[]>{
+  return Promise.all(
+    Array.from({length:count}, () => fetch(`${BASE}/400/300`).then((res)=>res.url))
+  )
+}
 
 
  
