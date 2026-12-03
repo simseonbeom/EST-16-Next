@@ -5,6 +5,8 @@ import "./globals.css";
 
 import type { Metadata } from "next"
 import Footer from "@/components/Footer";
+import SmoothScroll from "@/components/SmoothScroll";
+import QueryProvider from "./providers/query-provider";
 
 
 export const metadata:Metadata = {
@@ -17,10 +19,16 @@ export const metadata:Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko-KR" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">
-        <Header></Header>
-        <main className="flex-1">{children}</main>
-        <Footer></Footer>
+      <body className="min-h-full">
+        <SmoothScroll>
+          <Header></Header>
+          <main className="flex-1">
+            <QueryProvider>
+              {children}
+            </QueryProvider>
+          </main>
+          <Footer></Footer>
+        </SmoothScroll>
       </body>
     </html>
   );
